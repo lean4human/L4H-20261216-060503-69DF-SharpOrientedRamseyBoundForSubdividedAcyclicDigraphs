@@ -9,5 +9,35 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261216-060503-69DF-SharpOrientedRamseyBoundForSubdividedAcyclicDigraphs",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "17b93e877759411d0b741e9a9e17af67dd325f855d126cf3fa3979faec275791",
+      "source": {
+        "revision": "b4bf2c0a903074150ab56bda7a33bc91c7930b6c",
+        "path": "README.md",
+        "sha256": "80cccc937c3a5527ba32ec3ae3eb83322e976cf77ecd27f2ad75021c98ea2d61",
+        "authors": [
+          "Jiangdong Ai",
+          "Yongtang Shi",
+          "Raphael Yuster"
+        ],
+        "locator": "Section 6, Conjecture 6.1",
+        "prior_credit": "Jiangdong Ai, Yongtang Shi and Raphael Yuster formulated the asymptotic bound in their study of subdivisions in tournaments."
+      },
+      "reading": {
+        "en": {
+          "statement": "For every real $\\varepsilon>0$, does there exist a size threshold such that every subdivision $H$ of an acyclic digraph at or above that threshold satisfies $\\vec r(H)\\le (4+\\varepsilon)|V(H)|$? Each arc is replaced by a directed path with at least one new internal vertex, and parallel arcs are allowed.",
+          "title": "The asymptotically sharp oriented Ramsey bound for subdivided acyclic digraphs",
+          "value": "The proposed factor would match the asymptotic obstruction from Paley tournaments for digraphs with parallel arcs."
+        },
+        "zh": {
+          "statement": "对每个实数 $\\varepsilon>0$，是否存在一个规模阈值，使得达到该阈值的每个无环有向图细分图 $H$ 都满足 $\\vec r(H)\\le (4+\\varepsilon)|V(H)|$？每条弧被替换为一条至少含一个新内部顶点的有向路径，且允许平行弧。",
+          "title": "无环有向图的细分图的渐近最优有向 Ramsey 上界",
+          "value": "这一系数若成立，则与平行弧情形下 Paley 锦标赛给出的渐近下界相符。"
+        }
+      }
+    }
+  }
 }
