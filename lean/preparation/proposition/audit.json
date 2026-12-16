@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "零松弛量不在本问之内。",
+      "clause": "source-1",
+      "conclusion": "门槛在所有后续选择中共享。",
+      "definitions": "松弛量在实数域中度量。",
+      "dependencies": "实数序与自然数序分开。",
+      "hypotheses": "松弛量必须严格为正，上界并未要求在零处成立。",
+      "nonvacuity": "可取松弛量一，此时讨论的是充分大规模上的五倍界。",
+      "quantifiers": "先任取正实数，再选不依赖后续图的自然数门槛。",
+      "scope_and_credit": "第六节猜想的统一渐近量词。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "即使没有任何弧，顶点集合仍保留所有原顶点。",
+      "clause": "source-2",
+      "conclusion": "嵌入覆盖各弧全部步骤。",
+      "definitions": "弧编号而非端点对区分平行弧。",
+      "dependencies": "标签依赖和保证内点互异。",
+      "hypotheses": "每条弧至少一个内点，编号严格递增等价于可拓扑排序。",
+      "nonvacuity": "两个端点允许任意多条同向弧。",
+      "quantifiers": "图的规模、每条弧的内点数和端点允许任取。",
+      "scope_and_credit": "猜想明确允许平行弧。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "细分图阶数恰等于门槛时也需满足上界。",
+      "clause": "source-3",
+      "conclusion": "仅满足下限时才要求结论。",
+      "definitions": "总数是原顶点数加分别求和的内点数。",
+      "dependencies": "有限依赖和的基数公式。",
+      "hypotheses": "比较门槛的是细分图阶数。",
+      "nonvacuity": "增加孤立点可达到任意有限门槛。",
+      "quantifiers": "所有总点数达到门槛的输入都要满足上界。",
+      "scope_and_credit": "第 11 页对象为细分后的图。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "非整数界自动向下取整。",
+      "clause": "source-4",
+      "conclusion": "存在这样的阶数等价于最小阶数满足相同上界。",
+      "definitions": "将整数阶数嵌入实数比较。",
+      "dependencies": "注入保方向即可，无诱导子图要求。",
+      "hypotheses": "只有阶数可依赖输入，嵌入还可依赖具体方向。",
+      "nonvacuity": "任意阶均有传递锦标赛，故全称条件有实例。",
+      "quantifiers": "对每个合格输入找一个整数阶数，对该阶数全部锦标赛同时有效。",
+      "scope_and_credit": "Ai、Shi、Yuster 的猜想 6.1，未当作已证定理。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "51f55fb424fba7ff9ef8816d968af4b5dba147c7b16d34efbf6026520a2ec176",
+  "repository": "lean4human/L4H-20261216-060503-69DF-SharpOrientedRamseyBoundForSubdividedAcyclicDigraphs",
+  "reviewer_operation": "site-review-L9GmlhGFSQQtbjk2iPQ5AUIl07UF4YKmJ2AcLzpOsug",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "第 11 页猜想 6.1。先选统一门槛，才遍历全部规格。整数阶数见证同时编码非整数右端的正确取整。 固定系数 546 的结果不提供任意正松弛量下逼近四的上界。",
+  "source_digest": "80cccc937c3a5527ba32ec3ae3eb83322e976cf77ecd27f2ad75021c98ea2d61",
+  "target_id": "proposition"
+}

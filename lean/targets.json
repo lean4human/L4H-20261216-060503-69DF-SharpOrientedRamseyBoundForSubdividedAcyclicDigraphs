@@ -12,20 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "17b93e877759411d0b741e9a9e17af67dd325f855d126cf3fa3979faec275791",
-      "source": {
-        "revision": "b4bf2c0a903074150ab56bda7a33bc91c7930b6c",
-        "path": "README.md",
-        "sha256": "80cccc937c3a5527ba32ec3ae3eb83322e976cf77ecd27f2ad75021c98ea2d61",
-        "authors": [
-          "Jiangdong Ai",
-          "Yongtang Shi",
-          "Raphael Yuster"
-        ],
-        "locator": "Section 6, Conjecture 6.1",
-        "prior_credit": "Jiangdong Ai, Yongtang Shi and Raphael Yuster formulated the asymptotic bound in their study of subdivisions in tournaments."
-      },
       "reading": {
         "en": {
           "statement": "For every real $\\varepsilon>0$, does there exist a size threshold such that every subdivision $H$ of an acyclic digraph at or above that threshold satisfies $\\vec r(H)\\le (4+\\varepsilon)|V(H)|$? Each arc is replaced by a directed path with at least one new internal vertex, and parallel arcs are allowed.",
@@ -37,7 +23,45 @@
           "title": "无环有向图的细分图的渐近最优有向 Ramsey 上界",
           "value": "这一系数若成立，则与平行弧情形下 Paley 锦标赛给出的渐近下界相符。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "Parallel arcs have different indices. An arc with a single internal vertex contributes two consecutive edges. A finite graph with no arcs is allowed.",
+        "correspondence": {
+          "conclusion": "A tournament size bounded by the displayed real expression must admit an edge-preserving injection for every orientation satisfying the tournament axioms.",
+          "correspondence": "The original labels can be chosen by a topological ordering as in Section 4. The cardinality lemma for the disjoint sum gives the source vertex count. Restricting any larger tournament to the chosen number of vertices gives the Ramsey cutoff.",
+          "definitions": "The vertex type is the disjoint sum of original vertices and internal vertices indexed by both their arc and position.",
+          "hypotheses": "A topological labelling puts every arc in increasing order. The length bound requires at least one internal vertex on each arc.",
+          "reviewer": "site-review-L9GmlhGFSQQtbjk2iPQ5AUIl07UF4YKmJ2AcLzpOsug",
+          "scope": "The threshold depends on the real slack and works uniformly over all subdivisions of all finite acyclic digraphs.",
+          "source_statement": "The fixed preprint asks for eventual linear domination with arbitrarily small positive slack."
+        },
+        "dependencies": "Lean finite types and Mathlib finite sums and real arithmetic.",
+        "domains": "Finite acyclic directed multigraphs, subdivisions of positive internal length, finite tournaments and positive real slack.",
+        "evidence": {
+          "audit_sha256": "e6b9eff18a07a20706e7fe47988167a9edf9b906fcc6a96e90250486462a8ac5",
+          "owner_pull_request": 1,
+          "proposal_sha256": "51f55fb424fba7ff9ef8816d968af4b5dba147c7b16d34efbf6026520a2ec176"
+        },
+        "nonvacuity": "Subdivided two-vertex multigraphs have arbitrarily many vertices and arbitrary positive multiplicity.",
+        "preparer": "site-publication-b4bf2c0a903074150ab56bda7a33bc91c7930b6c",
+        "reviewer": "site-review-L9GmlhGFSQQtbjk2iPQ5AUIl07UF4YKmJ2AcLzpOsug",
+        "source_sha256": "80cccc937c3a5527ba32ec3ae3eb83322e976cf77ecd27f2ad75021c98ea2d61",
+        "target_digest": "17b93e877759411d0b741e9a9e17af67dd325f855d126cf3fa3979faec275791"
+      },
+      "source": {
+        "authors": [
+          "Jiangdong Ai",
+          "Yongtang Shi",
+          "Raphael Yuster"
+        ],
+        "locator": "Section 6, Conjecture 6.1",
+        "path": "README.md",
+        "prior_credit": "Jiangdong Ai, Yongtang Shi and Raphael Yuster formulated the asymptotic bound in their study of subdivisions in tournaments.",
+        "revision": "b4bf2c0a903074150ab56bda7a33bc91c7930b6c",
+        "sha256": "80cccc937c3a5527ba32ec3ae3eb83322e976cf77ecd27f2ad75021c98ea2d61"
+      },
+      "state": "ready",
+      "target_digest": "17b93e877759411d0b741e9a9e17af67dd325f855d126cf3fa3979faec275791"
     }
   }
 }
