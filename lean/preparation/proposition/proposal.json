@@ -1,0 +1,95 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every $\\varepsilon>0$ there exists $n_{0}$",
+      "id": "source-1",
+      "lean_fragment": "∀ ε : ℝ, 0 < ε → ∃ n₀ : ℕ,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "possibly with parallel arcs",
+      "id": "source-2",
+      "lean_fragment": "(internal : Fin m → ℕ) (src dst : Fin m → Fin n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$|V(H)|\\geq n_{0}$",
+      "id": "source-3",
+      "lean_fragment": "n₀ ≤ total",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$\\vec{r}(H)\\leq(4+\\varepsilon)|V(H)|.$",
+      "id": "source-4",
+      "lean_fragment": "∃ N : ℕ, (N : ℝ) ≤ (4 + ε) * (total : ℝ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-b4bf2c0a903074150ab56bda7a33bc91c7930b6c",
+  "reading": {
+    "en": {
+      "contribution": "The proposed factor would match the asymptotic obstruction from Paley tournaments for digraphs with parallel arcs.",
+      "credit": "Jiangdong Ai, Yongtang Shi and Raphael Yuster formulated the asymptotic bound in their study of subdivisions in tournaments.",
+      "motivation": "The paper proves a universal linear bound and gives a lower bound tending to four times the vertex count.",
+      "statement": "For every real $\\varepsilon>0$, does there exist a size threshold such that every subdivision $H$ of an acyclic digraph at or above that threshold satisfies $\\vec r(H)\\le (4+\\varepsilon)|V(H)|$? Each arc is replaced by a directed path with at least one new internal vertex, and parallel arcs are allowed.",
+      "title": "The asymptotically sharp oriented Ramsey bound for subdivided acyclic digraphs"
+    },
+    "zh": {
+      "contribution": "这一系数若成立，则与平行弧情形下 Paley 锦标赛给出的渐近下界相符。",
+      "credit": "Jiangdong Ai、Yongtang Shi 和 Raphael Yuster 在研究锦标赛中的细分图时提出了这一渐近上界。",
+      "motivation": "论文证明了普适线性上界，并给出了与顶点数之比趋于四的下界。",
+      "statement": "对每个实数 $\\varepsilon>0$，是否存在一个规模阈值，使得达到该阈值的每个无环有向图细分图 $H$ 都满足 $\\vec r(H)\\le (4+\\varepsilon)|V(H)|$？每条弧被替换为一条至少含一个新内部顶点的有向路径，且允许平行弧。",
+      "title": "无环有向图的细分图的渐近最优有向 Ramsey 上界"
+    }
+  },
+  "repository": "lean4human/L4H-20261216-060503-69DF-SharpOrientedRamseyBoundForSubdividedAcyclicDigraphs",
+  "review_scope": {
+    "boundary_cases": "Parallel arcs have different indices. An arc with a single internal vertex contributes two consecutive edges. A finite graph with no arcs is allowed.",
+    "correspondence": {
+      "conclusion": "A tournament size bounded by the displayed real expression must admit an edge-preserving injection for every orientation satisfying the tournament axioms.",
+      "correspondence": "The original labels can be chosen by a topological ordering as in Section 4. The cardinality lemma for the disjoint sum gives the source vertex count. Restricting any larger tournament to the chosen number of vertices gives the Ramsey cutoff.",
+      "definitions": "The vertex type is the disjoint sum of original vertices and internal vertices indexed by both their arc and position.",
+      "hypotheses": "A topological labelling puts every arc in increasing order. The length bound requires at least one internal vertex on each arc.",
+      "reviewer": "site-review-L9GmlhGFSQQtbjk2iPQ5AUIl07UF4YKmJ2AcLzpOsug",
+      "scope": "The threshold depends on the real slack and works uniformly over all subdivisions of all finite acyclic digraphs.",
+      "source_statement": "The fixed preprint asks for eventual linear domination with arbitrarily small positive slack."
+    },
+    "dependencies": "Lean finite types and Mathlib finite sums and real arithmetic.",
+    "domains": "Finite acyclic directed multigraphs, subdivisions of positive internal length, finite tournaments and positive real slack.",
+    "nonvacuity": "Subdivided two-vertex multigraphs have arbitrarily many vertices and arbitrary positive multiplicity.",
+    "preparer": "site-publication-b4bf2c0a903074150ab56bda7a33bc91c7930b6c",
+    "reviewer": "site-review-L9GmlhGFSQQtbjk2iPQ5AUIl07UF4YKmJ2AcLzpOsug",
+    "source_sha256": "80cccc937c3a5527ba32ec3ae3eb83322e976cf77ecd27f2ad75021c98ea2d61",
+    "target_digest": "17b93e877759411d0b741e9a9e17af67dd325f855d126cf3fa3979faec275791"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Jiangdong Ai",
+      "Yongtang Shi",
+      "Raphael Yuster"
+    ],
+    "locator": "Section 6, Conjecture 6.1",
+    "path": "README.md",
+    "prior_credit": "Jiangdong Ai, Yongtang Shi and Raphael Yuster formulated the asymptotic bound in their study of subdivisions in tournaments.",
+    "revision": "b4bf2c0a903074150ab56bda7a33bc91c7930b6c",
+    "sha256": "80cccc937c3a5527ba32ec3ae3eb83322e976cf77ecd27f2ad75021c98ea2d61"
+  },
+  "source_digest": "80cccc937c3a5527ba32ec3ae3eb83322e976cf77ecd27f2ad75021c98ea2d61",
+  "sources": {
+    "README.md": {
+      "sha256": "80cccc937c3a5527ba32ec3ae3eb83322e976cf77ecd27f2ad75021c98ea2d61"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Basic.Real.Basic\nimport Mathlib.Algebra.BigOperators.Group.Finset.Basic\nimport Mathlib.Data.Fintype.BigOperators\n\nabbrev ramseySubdivisionVertex (n m : ℕ) (internal : Fin m → ℕ) :=\n  Sum (Fin n) (Σ a : Fin m, Fin (internal a))\n\ndef ramseySubdivisionWalkVertex {n m : ℕ} {internal : Fin m → ℕ}\n    (src dst : Fin m → Fin n) (arc : Fin m) (j : ℕ) :\n    ramseySubdivisionVertex n m internal :=\n  if j = 0 then Sum.inl (src arc)\n  else if h : j - 1 < internal arc then Sum.inr ⟨arc, ⟨j - 1, h⟩⟩\n  else Sum.inl (dst arc)\n\ndef ramseyIsTournament {N : ℕ} (orient : Fin N → Fin N → Prop) : Prop :=\n  (∀ a, ¬ orient a a) ∧ (∀ a b, a ≠ b → (orient a b ↔ ¬ orient b a))\n\ndef ramseyContainsSubdivision {n m N : ℕ} (internal : Fin m → ℕ)\n    (src dst : Fin m → Fin n) (orient : Fin N → Fin N → Prop) : Prop :=\n  ∃ embed : ramseySubdivisionVertex n m internal ↪ Fin N,\n    ∀ (arc : Fin m) (j : ℕ), j < internal arc + 1 →\n      orient (embed (ramseySubdivisionWalkVertex src dst arc j))\n        (embed (ramseySubdivisionWalkVertex src dst arc (j + 1)))\n\ndef wishpool_target_prop : Prop :=\n  ∀ ε : ℝ, 0 < ε → ∃ n₀ : ℕ,\n    ∀ (n m : ℕ) (internal : Fin m → ℕ) (src dst : Fin m → Fin n),\n      (∀ arc, 1 ≤ internal arc) → (∀ arc, src arc < dst arc) →\n      let total := n + Finset.univ.sum internal\n      n₀ ≤ total →\n      ∃ N : ℕ, (N : ℝ) ≤ (4 + ε) * (total : ℝ) ∧\n        ∀ orient : Fin N → Fin N → Prop, ramseyIsTournament orient →\n          ramseyContainsSubdivision internal src dst orient\n",
+    "state": "preparing",
+    "target_digest": "17b93e877759411d0b741e9a9e17af67dd325f855d126cf3fa3979faec275791"
+  },
+  "target_id": "proposition"
+}
