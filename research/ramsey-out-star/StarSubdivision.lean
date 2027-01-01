@@ -137,30 +137,73 @@ private def addOutside {α β : Type*} (p : α ↪ β) (point : β)
     · exact (outside _ same).elim
     · exact congrArg some (p.injective same)⟩
 
-/-- Subdivided out-stars with parallel arcs have an embedding using a budget of
-four vertices per internal vertex, two per leaf, and one for the centre.
-The sum in the budget includes each arc of each branch separately. -/
-theorem out_star_subdivision {B : Type*} [Fintype B]
+
+private theorem card_small_outSet {V : Type*} [Fintype V]
+    (T : V → V → Prop) [DecidableRel T]
+    (loopless : ∀ x, ¬ T x x)
+    (tournament : ∀ x y, x ≠ y → (T x y ↔ ¬ T y x))
+    (need : ℕ) :
+    (univ.filter fun x => (univ.filter (T x)).card < need).card ≤ 2 * need := by
+  classical
+  let small := univ.filter fun x => (univ.filter (T x)).card < need
+  by_contra! large
+  change 2 * need < small.card at large
+  let _ : Nonempty ↥small := (card_pos.mp (by omega : 0 < small.card)).coe_sort
+  let U (a b : ↥small) := T a b
+  let _ : DecidableRel U := fun a b => inferInstanceAs (Decidable (T a.val b.val))
+  have enough : 2 * need ≤ Fintype.card ↥small := by
+    rw [Fintype.card_coe]
+    omega
+  obtain ⟨x, many⟩ := tournament_has_large_outSet U
+    (fun a => loopless a) (fun a b ne => tournament a b (fun h => ne (Subtype.ext h))) need enough
+  have card_le : (univ.filter (U x)).card ≤ (univ.filter (T x.val)).card := by
+    refine Finset.card_le_card_of_injOn (fun y : ↥small => y.val) ?_ ?_
+    · intro y hy
+      exact mem_filter.mpr ⟨mem_univ _, (mem_filter.mp hy).2⟩
+    · exact fun _ _ _ _ eq => Subtype.ext eq
+  exact (not_lt_of_ge (many.trans card_le)) (mem_filter.mp x.property).2
+
+private theorem tournament_has_large_in_and_out_sets {V : Type*} [Fintype V]
+    (T : V → V → Prop) [DecidableRel T]
+    (loopless : ∀ x, ¬ T x x)
+    (tournament : ∀ x y, x ≠ y → (T x y ↔ ¬ T y x))
+    (outNeed inNeed : ℕ) (enough : 2 * (outNeed + inNeed) + 1 ≤ Fintype.card V) :
+    ∃ center, outNeed ≤ (univ.filter (T center)).card ∧
+      inNeed ≤ (univ.filter fun v => T v center).card := by
+  classical
+  let smallOut := univ.filter fun x => (univ.filter (T x)).card < outNeed
+  let smallIn := univ.filter fun x => (univ.filter fun v => T v x).card < inNeed
+  have outBound : smallOut.card ≤ 2 * outNeed :=
+    card_small_outSet T loopless tournament outNeed
+  have inBound : smallIn.card ≤ 2 * inNeed :=
+    card_small_outSet (fun a b => T b a) loopless
+      (reversal_is_tournament T tournament) inNeed
+  by_contra! none
+  have covered : (univ : Finset V) ⊆ smallOut ∪ smallIn := by
+    intro x _
+    rcases le_or_gt outNeed (univ.filter (T x)).card with good | bad
+    · exact mem_union_right _ (mem_filter.mpr ⟨mem_univ _, none x good⟩)
+    · exact mem_union_left _ (mem_filter.mpr ⟨mem_univ _, bad⟩)
+  have h := (Finset.card_le_card covered).trans (Finset.card_union_le smallOut smallIn)
+  rw [Finset.card_univ] at h
+  omega
+
+private theorem branches_in_outNeighbors {B V : Type*} [Fintype B] [Fintype V]
     (A : B → Type*) [∀ b, Fintype (A b)] (length : (b : B) → A b → ℕ)
-    {N : ℕ} (enough : 2 * (∑ b : B, (2 * (∑ a, length b a) + 1)) + 1 ≤ N)
-    (T : Fin N → Fin N → Prop) (tournament : ramseyIsTournament T) :
-    ∃ p : Option (Σ b, BranchVertex (length b)) ↪ Fin N,
-      (∀ u, T (p none) (p (some u))) ∧
-      (∀ b x y, BranchArc (length b) x y → T (p (some ⟨b, x⟩)) (p (some ⟨b, y⟩))) := by
+    (T : V → V → Prop) [DecidableRel T] (loopless : ∀ x, ¬ T x x)
+    (tournament : ∀ x y, x ≠ y → (T x y ↔ ¬ T y x)) (center : V)
+    (ample : (∑ b : B, (2 * (∑ a, length b a) + 1)) ≤ (univ.filter (T center)).card) :
+    ∃ p : (Σ b, BranchVertex (length b)) ↪ V,
+      (∀ u, T center (p u)) ∧
+      (∀ b x y, BranchArc (length b) x y → T (p ⟨b, x⟩) (p ⟨b, y⟩)) := by
   classical
   let capacity (b : B) := 2 * (∑ a, length b a) + 1
-  let _ : Nonempty (Fin N) := ⟨⟨0, by omega⟩⟩
-  have enoughNeighbors : 2 * (∑ b, capacity b) ≤ Fintype.card (Fin N) := by
-    rw [Fintype.card_fin]
-    exact le_trans (Nat.le_succ _) enough
-  obtain ⟨center, ample⟩ :=
-    tournament_has_large_outSet T tournament.1 tournament.2 _ enoughNeighbors
   let available := univ.filter (T center)
   let index := Fintype.equivFin ↥available
-  let place (j : Fin (Fintype.card ↥available)) : Fin N := (index.symm j).val
+  let place (j : Fin (Fintype.card ↥available)) : V := (index.symm j).val
   let host (j k : Fin (Fintype.card ↥available)) := T (place j) (place k)
   have hostTournament : ramseyIsTournament host := by
-    refine ⟨fun a => tournament.1 _, fun a b ne => tournament.2 _ _ ?_⟩
+    refine ⟨fun a => loopless _, fun a b ne => tournament _ _ ?_⟩
     exact fun equal => ne (index.symm.injective (Subtype.ext equal))
   have fits : (∑ b, capacity b) ≤ Fintype.card ↥available := by
     rw [Fintype.card_coe]
@@ -184,14 +227,92 @@ theorem out_star_subdivision {B : Type*} [Fintype B]
   obtain ⟨g, branches⟩ :=
     embed_disjoint_components (fun b => BranchArc (length b)) capacity localEmbedding fits
       host hostTournament
-  let g' : (Σ b, BranchVertex (length b)) ↪ Fin N :=
+  let g' : (Σ b, BranchVertex (length b)) ↪ V :=
     (g.trans index.symm.toEmbedding).trans (Function.Embedding.subtype _)
   have centerArcs (u : Σ b, BranchVertex (length b)) : T center (g' u) :=
     (mem_filter.mp (index.symm (g u)).property).2
-  let p := addOutside g' center (fun u h => tournament.1 center (h ▸ centerArcs u))
-  exact ⟨p, centerArcs, branches⟩
+  exact ⟨g', centerArcs, branches⟩
+
+/-- Subdivided out-stars with parallel arcs have an embedding using a budget of
+four vertices per internal vertex, two per leaf, and one for the centre.
+The sum in the budget includes each arc of each branch separately. -/
+theorem out_star_subdivision {B : Type*} [Fintype B]
+    (A : B → Type*) [∀ b, Fintype (A b)] (length : (b : B) → A b → ℕ)
+    {N : ℕ} (enough : 2 * (∑ b : B, (2 * (∑ a, length b a) + 1)) + 1 ≤ N)
+    (T : Fin N → Fin N → Prop) (tournament : ramseyIsTournament T) :
+    ∃ p : Option (Σ b, BranchVertex (length b)) ↪ Fin N,
+      (∀ u, T (p none) (p (some u))) ∧
+      (∀ b x y, BranchArc (length b) x y → T (p (some ⟨b, x⟩)) (p (some ⟨b, y⟩))) := by
+  classical
+  let capacity (b : B) := 2 * (∑ a, length b a) + 1
+  let _ : Nonempty (Fin N) := ⟨⟨0, by omega⟩⟩
+  have enoughNeighbors : 2 * (∑ b, capacity b) ≤ Fintype.card (Fin N) := by
+    rw [Fintype.card_fin]
+    exact le_trans (Nat.le_succ _) enough
+  obtain ⟨center, ample⟩ :=
+    tournament_has_large_outSet T tournament.1 tournament.2 _ enoughNeighbors
+  obtain ⟨branches, centerArcs, respects⟩ :=
+    branches_in_outNeighbors A length T tournament.1 tournament.2 center ample
+  let p := addOutside branches center (fun u h => tournament.1 center (h ▸ centerArcs u))
+  exact ⟨p, centerArcs, respects⟩
+
+
+/-- Every subdivided oriented star, with independently directed leaf groups, has
+a tournament embedding at the same budget as a pure out-star. Parallel arcs
+to a common leaf have the direction of that leaf group. -/
+theorem mixed_star_subdivision {O I : Type*} [Fintype O] [Fintype I]
+    (outArcs : O → Type*) [∀ b, Fintype (outArcs b)]
+    (inArcs : I → Type*) [∀ b, Fintype (inArcs b)]
+    (outLength : (b : O) → outArcs b → ℕ)
+    (inLength : (b : I) → inArcs b → ℕ)
+    {N : ℕ}
+    (enough : 2 * ((∑ b : O, (2 * (∑ a, outLength b a) + 1)) +
+      (∑ b : I, (2 * (∑ a, inLength b a) + 1))) + 1 ≤ N)
+    (T : Fin N → Fin N → Prop) (tournament : ramseyIsTournament T) :
+    ∃ p : Option (Sum (Σ b, BranchVertex (outLength b)) (Σ b, BranchVertex (inLength b))) ↪ Fin N,
+      (∀ u, T (p none) (p (some (Sum.inl u)))) ∧
+      (∀ u, T (p (some (Sum.inr u))) (p none)) ∧
+      (∀ b x y, BranchArc (outLength b) x y →
+        T (p (some (Sum.inl ⟨b, x⟩))) (p (some (Sum.inl ⟨b, y⟩)))) ∧
+      (∀ b x y, BranchArc (inLength b) x y →
+        T (p (some (Sum.inr ⟨b, y⟩))) (p (some (Sum.inr ⟨b, x⟩)))) := by
+  classical
+  obtain ⟨center, outCapacity, inCapacity⟩ :=
+    tournament_has_large_in_and_out_sets T tournament.1 tournament.2
+      (∑ b : O, (2 * (∑ a, outLength b a) + 1))
+      (∑ b : I, (2 * (∑ a, inLength b a) + 1)) (by simpa using enough)
+  obtain ⟨outPlace, away, outPaths⟩ :=
+    branches_in_outNeighbors outArcs outLength T tournament.1 tournament.2 center outCapacity
+  obtain ⟨inPlace, toward, inPaths⟩ :=
+    branches_in_outNeighbors inArcs inLength (fun a b => T b a) tournament.1
+      (reversal_is_tournament T tournament.2) center inCapacity
+  have separate (u v) : outPlace u ≠ inPlace v := by
+    intro equal
+    have goesOut := away u
+    have different : center ≠ outPlace u := fun h => tournament.1 center (h.symm ▸ goesOut)
+    rw [equal] at goesOut different
+    exact (tournament.2 center (inPlace v) different).mp goesOut (toward v)
+  let placeLeaves :
+      Sum (Σ b, BranchVertex (outLength b)) (Σ b, BranchVertex (inLength b)) ↪ Fin N :=
+    ⟨Sum.elim outPlace inPlace, by
+      intro a b equal
+      cases a with
+      | inl u =>
+        cases b with
+        | inl v => exact congrArg Sum.inl (outPlace.injective equal)
+        | inr v => exact (separate u v equal).elim
+      | inr u =>
+        cases b with
+        | inl v => exact (separate v u equal.symm).elim
+        | inr v => exact congrArg Sum.inr (inPlace.injective equal)⟩
+  have outside (u) : placeLeaves u ≠ center := by
+    cases u with
+    | inl v => exact fun h => tournament.1 center (h ▸ away v)
+    | inr v => exact fun h => tournament.1 center (h ▸ toward v)
+  exact ⟨addOutside placeLeaves center outside, away, toward, outPaths, inPaths⟩
 
 end OrientedRamsey
 
 #print axioms OrientedRamsey.tournament_paths_to_sink
 #print axioms OrientedRamsey.out_star_subdivision
+#print axioms OrientedRamsey.mixed_star_subdivision
